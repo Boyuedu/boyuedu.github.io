@@ -52,22 +52,26 @@
 }
 
 .gallery-entry--landscape {
-  --entry-ink: #dbf0dc;
+  --entry-ink: #f8ead9;
 }
 
 .gallery-entry--landscape .gallery-entry-media {
   aspect-ratio: 1.85;
   overflow: hidden;
-  border: 1px solid #a9c5ad9e;
+  border: 1px solid #e3b3849e;
   border-radius: 50% 50% 0.32rem 0.32rem / 34% 34% 0.32rem 0.32rem;
-  background: #253f3b;
+  background: #0a111e;
   box-shadow: 0 12px 24px #21150f70;
+}
+
+.gallery-entry--landscape img {
+  object-position: center bottom;
 }
 
 .gallery-entry--landscape .gallery-entry-media::after {
   position: absolute;
   inset: 0;
-  background: linear-gradient(to top, #182d2abc, transparent 38%);
+  background: linear-gradient(to top, #0a111e73, transparent 30%);
   content: "";
   pointer-events: none;
 }
