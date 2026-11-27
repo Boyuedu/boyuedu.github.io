@@ -7,7 +7,7 @@
 
   <meta
     name="description"
-    content="Contact Boyue Du — send a message or connect on GitHub, LinkedIn, Google Scholar, and WeChat."
+    content="Contact Boyue Du — connect on X, GitHub, LinkedIn, Google Scholar, and WeChat."
   />
 
   <title>Contact | Boyue Du</title>
@@ -15,6 +15,39 @@
   <link rel="stylesheet" href="assets/css/main.css">
 
   <style>
+    /* =========================
+       X (Twitter) Icon
+    ========================== */
+
+    .x-link {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .x-link svg {
+      display: block;
+      width: 54px;
+      height: 54px;
+      padding: 7px;
+      box-sizing: border-box;
+      fill: currentColor;
+      color: #111111;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .x-link:hover svg {
+      transform: scale(1.08);
+      opacity: 0.85;
+    }
+
+    .x-link:focus-visible {
+      outline: 2px solid #111111;
+      outline-offset: 5px;
+      border-radius: 6px;
+    }
+
+
     /* =========================
        WeChat Button
     ========================== */
@@ -336,6 +369,27 @@
             title="Visit my GitHub"
           />
 
+        </a>
+
+
+        <!-- X (Twitter) -->
+
+        <a
+          class="icon-link x-link"
+          href="https://x.com/boyuedu"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Follow Boyue Du on X"
+          title="Follow me on X"
+        >
+          <svg
+            viewBox="0 0 24 24"
+            xmlns="http://www.w3.org/2000/svg"
+            aria-hidden="true"
+            focusable="false"
+          >
+            <path d="M18.901 1.153h3.68l-8.04 9.19L24 22.847h-7.405l-5.8-7.584-6.638 7.584H.475l8.6-9.827L0 1.153h7.594l5.243 6.93zm-1.292 19.492h2.039L6.486 3.24H4.298z"/>
+          </svg>
         </a>
 
 
