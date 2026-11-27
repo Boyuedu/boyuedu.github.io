@@ -19,11 +19,15 @@
 }
 
 .gallery--landscape {
-  --gallery-ink: #edf3ed;
-  --gallery-muted: #c2d2ca;
-  --gallery-accent: #b9d8c5;
-  --gallery-rule: #b9d8c54d;
-  --gallery-background: radial-gradient(ellipse at 52% 12%, #253f3b, transparent 39rem), #101d1c;
+  --night-base: #0a111e;
+  --gallery-ink: #f3eee7;
+  --gallery-muted: #c9d3e2;
+  --gallery-accent: #ffc18a;
+  --gallery-rule: #f0ae773e;
+  --gallery-background:
+    radial-gradient(ellipse at 80% 14%, #26334a70, transparent 38rem),
+    radial-gradient(ellipse at 8% 33%, #5e321d27, transparent 31rem),
+    var(--night-base);
 }
 
 .gallery--art {
@@ -121,9 +125,9 @@
 
 .gallery--landscape .exhibit-hero::before {
   background:
-    linear-gradient(90deg, #101d1c 5%, #101d1cbd 48%, #101d1c32),
-    linear-gradient(0deg, #101d1c, transparent 32% 77%, #101d1c7d),
-    url("../img/gallery/covers/gallery_landscape.jpg") 70% center / cover;
+    linear-gradient(90deg, var(--night-base) 4%, #0a111ee8 27%, #0a111e54 53%, transparent 76%),
+    linear-gradient(to top, var(--night-base), transparent 16% 94%, #0a111e4d),
+    url("../img/gallery/covers/landscape-night-sky.png") right 78% / 78% auto no-repeat var(--night-base);
 }
 
 .gallery--art .exhibit-hero::before {
@@ -156,6 +160,20 @@
 .photo-heading {
   margin-bottom: 1.2rem;
   font-size: clamp(2.5rem, 5vw, 4rem);
+}
+
+.gallery--landscape :is(.region-map h2, .photo-heading) {
+  display: flex;
+  align-items: center;
+  gap: clamp(0.7rem, 3vw, 1.8rem);
+}
+
+.gallery--landscape :is(.region-map h2, .photo-heading)::after {
+  flex: 1;
+  min-width: 1rem;
+  height: 1px;
+  background: linear-gradient(90deg, #ffc18a9c, transparent);
+  content: "";
 }
 
 .region-map iframe {
@@ -357,6 +375,13 @@
 @media (max-width: 700px) {
   .exhibit-hero h1 {
     font-size: clamp(3.2rem, 12vw, 5.25rem);
+  }
+
+  .gallery--landscape .exhibit-hero::before {
+    background:
+      linear-gradient(90deg, #0a111ee8, #0a111e58),
+      linear-gradient(to top, var(--night-base), transparent 30%),
+      url("../img/gallery/covers/landscape-night-sky.png") 57% 80% / cover;
   }
 
   .gallery--art .exhibit-hero::before {

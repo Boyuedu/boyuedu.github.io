@@ -35,9 +35,9 @@
     style(feature) {
       const hasGallery = galleryStates.has(feature.properties.abbr);
       return {
-        color: hasGallery ? '#7bc0cd' : '#576d7c',
+        color: hasGallery ? '#d59867' : '#607395',
         weight: 1,
-        fillColor: hasGallery ? '#346273' : '#253746',
+        fillColor: hasGallery ? '#654631' : '#26344d',
         fillOpacity: hasGallery ? 0.85 : 0.7,
         interactive: hasGallery
       };
@@ -47,8 +47,8 @@
       if (!stateName) return;
       layer.bindTooltip(stateName);
       layer.on('click', () => openState(stateName));
-      layer.on('mouseover', () => layer.setStyle({ fillColor: '#4c8291' }));
-      layer.on('mouseout', () => layer.setStyle({ fillColor: '#346273' }));
+      layer.on('mouseover', () => layer.setStyle({ fillOpacity: 1 }));
+      layer.on('mouseout', () => layer.setStyle({ fillOpacity: 0.85 }));
     }
   }).addTo(map);
 
