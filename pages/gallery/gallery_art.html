@@ -1,49 +1,72 @@
-﻿<!DOCTYPE html>
-<html lang="en" class="page-gallery-dark">
+<!DOCTYPE html>
+<html lang="en" class="gallery-page gallery--art">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="Art design gallery by Boyue Du — posters, menus, and visual experiments." />
   <title>Art Design Gallery | Boyue Du</title>
-  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../../assets/css/main.css">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/css/gallery-exhibits.css">
 
 </head>
 <body>
-<h1>Art Design</h1>
+  <main class="exhibit">
+    <a class="gallery-return" href="../../portfolio.html#gallery">All galleries</a>
+    <header class="exhibit-hero">
+      <h1>Art Design</h1>
+      <div class="description">
+        In this gallery, you'll find fragments of my visual world—posters, menus, and
+        designs born from intuition and experimentation. Each piece blends form
+        and feeling, reflecting not just what I see, but how I interpret space, culture,
+        and story through design.
+      </div>
+    </header>
 
-  <div class="description">
-    In this gallery, you'll find fragments of my visual world—posters, menus, and 
-    designs born from intuition and experimentation. Each piece blends form 
-    and feeling, reflecting not just what I see, but how I interpret space, culture, 
-    and story through design.
-  </div>
+    <div class="exhibit-works">
+      <button class="exhibit-item" type="button" aria-haspopup="dialog">
+        <img src="../../assets/img/gallery/art/art2.jpg" width="1290" height="741" alt="Art Design 2">
+      </button>
+      <button class="exhibit-item" type="button" aria-haspopup="dialog">
+        <img src="../../assets/img/gallery/art/art3.jpg" width="1290" height="737" alt="Art Design 3">
+      </button>
+      <button class="exhibit-item" type="button" aria-haspopup="dialog">
+        <img src="../../assets/img/gallery/art/art4.jpg" width="1290" height="757" alt="Art Design 4">
+      </button>
+      <button class="exhibit-item" type="button" aria-haspopup="dialog">
+        <img src="../../assets/img/gallery/art/art5.jpg" width="1290" height="750" alt="Art Design 5" loading="lazy">
+      </button>
+      <button class="exhibit-item" type="button" aria-haspopup="dialog">
+        <img src="../../assets/img/gallery/art/art6.jpg" width="1290" height="742" alt="Art Design 6" loading="lazy">
+      </button>
+      <button class="exhibit-item" type="button" aria-haspopup="dialog">
+        <img src="../../assets/img/gallery/art/art7.jpg" width="1290" height="2283" alt="Art Design 7" loading="lazy">
+      </button>
+      <button class="exhibit-item" type="button" aria-haspopup="dialog">
+        <img src="../../assets/img/gallery/art/art8.jpg" width="1290" height="1959" alt="Art Design 8" loading="lazy">
+      </button>
+      <button class="exhibit-item" type="button" aria-haspopup="dialog">
+        <img src="../../assets/img/gallery/art/art9.jpg" width="1290" height="1172" alt="Art Design 9" loading="lazy">
+      </button>
+      <button class="exhibit-item" type="button" aria-haspopup="dialog">
+        <img src="../../assets/img/gallery/art/art10.jpg" width="1290" height="1172" alt="Art Design 10" loading="lazy">
+      </button>
+      <button class="exhibit-item" type="button" aria-haspopup="dialog">
+        <img src="../../assets/img/gallery/art/art11.jpg" width="1290" height="1829" alt="Art Design 11" loading="lazy">
+      </button>
+      <button class="exhibit-item" type="button" aria-haspopup="dialog">
+        <img src="../../assets/img/gallery/art/art12.png" width="1789" height="1014" alt="Art Design 12" loading="lazy">
+      </button>
+      <button class="exhibit-item" type="button" aria-haspopup="dialog">
+        <img src="../../assets/img/gallery/art/art13.png" width="1913" height="1081" alt="Art Design 13" loading="lazy">
+      </button>
+    </div>
+  </main>
 
-  <div class="instruction">Double click each image to zoom in</div>
+  <dialog class="exhibit-viewer" aria-label="Image viewer">
+    <button class="viewer-close" type="button" aria-label="Close viewer" autofocus>&times;</button>
+    <img class="viewer-image" alt="">
+  </dialog>
 
-  <div class="grid">
-    <img src="../../assets/img/gallery/art/art2.jpg" alt="Art Design 2">
-    <img src="../../assets/img/gallery/art/art3.jpg" alt="Art Design 3">
-    <img src="../../assets/img/gallery/art/art4.jpg" alt="Art Design 4">
-    <img src="../../assets/img/gallery/art/art5.jpg" alt="Art Design 5">
-    <img src="../../assets/img/gallery/art/art6.jpg" alt="Art Design 6">
-    <img src="../../assets/img/gallery/art/art7.jpg" alt="Art Design 7">
-    <img src="../../assets/img/gallery/art/art8.jpg" alt="Art Design 8">
-    <img src="../../assets/img/gallery/art/art9.jpg" alt="Art Design 9">
-    <img src="../../assets/img/gallery/art/art10.jpg" alt="Art Design 10">
-    <img src="../../assets/img/gallery/art/art11.jpg" alt="Art Design 11">
-    <img src="../../assets/img/gallery/art/art12.png" alt="Art Design 12">
-    
-    <img src="../../assets/img/gallery/art/art13.png" alt="Art Design 13">
-  </div>
-
-  <!-- Modal -->
-  <div id="modal" class="modal" onclick="closeModal()">
-    <img id="modal-img" class="modal-content" alt="Zoomed Art">
-  </div>
-
-  
-  <script src="../../assets/js/main.js"></script>
+  <script src="../../assets/js/gallery/viewer.js" defer></script>
 </body>
 </html>

@@ -6,79 +6,14 @@
   <meta name="description" content="Interactive U.S. map — explore landscape photos by state." />
   <title>Interactive U.S. Map | Boyue Du</title>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-  <link rel="stylesheet" href="../../assets/css/main.css">
+  <link rel="stylesheet" href="../../assets/css/map.css">
 </head>
 <body>
 
 <div id="us-map"></div>
 
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-
-<script>
-  const map = L.map('us-map').setView([39.5, -98.35], 4);
-  map.attributionControl.setPrefix(false);
-
-  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-    maxZoom: 18,
-    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors</a>'
-  }).addTo(map);
-
-  function statePage(name) {
-    return '../travel/' + name.toLowerCase().replace(/ /g, '-') + '.html';
-  }
-
-  function openState(name) {
-    window.open(statePage(name), '_blank', 'noopener,noreferrer');
-  }
-
-  fetch('https://raw.githubusercontent.com/PublicaMundi/MappingAPI/master/data/geojson/us-states.json')
-    .then(res => res.json())
-    .then(data => {
-      L.geoJSON(data, {
-        style: {
-          color: '#38bdf8',
-          weight: 1,
-          fillColor: '#1e3a8a',
-          fillOpacity: 0.5
-        },
-        onEachFeature: (feature, layer) => {
-          const stateName = feature.properties.name;
-          layer.bindTooltip(stateName);
-          layer.on('click', () => openState(stateName));
-          layer.on('mouseover', function () {
-            this.setStyle({ fillOpacity: 0.7 });
-          });
-          layer.on('mouseout', function () {
-            this.setStyle({ fillOpacity: 0.5 });
-          });
-        }
-      }).addTo(map);
-    });
-
-  const stateMarkers = [
-    { name: "Wisconsin", abbr: "WI", lat: 44.5, lng: -89.5 },
-    { name: "Illinois", abbr: "IL", lat: 40.0, lng: -89.0 },
-    { name: "Iowa", abbr: "IA", lat: 42.0, lng: -93.0 },
-    { name: "Colorado", abbr: "CO", lat: 39.0, lng: -105.5 },
-    { name: "Nebraska", abbr: "NE", lat: 41.5, lng: -99.5 },
-    { name: "Utah", abbr: "UT", lat: 39.3, lng: -111.5 },
-    { name: "California", abbr: "CA", lat: 37.2, lng: -119.0 },
-    { name: "Nevada", abbr: "NV", lat: 39.5, lng: -116.8 },
-    { name: "New York", abbr: "NY", lat: 43.0, lng: -75.0 },
-    { name: "Florida", abbr: "FL", lat: 27.7, lng: -81.5 },
-    { name: "Michigan", abbr: "MI", lat: 44.0, lng: -85.5 },
-    { name: "Indiana", abbr: "IN", lat: 39.9, lng: -86.3 }
-  ];
-
-  stateMarkers.forEach(state => {
-    const marker = L.marker([state.lat, state.lng]).addTo(map);
-    marker.bindTooltip(`<div class="custom-label">${state.abbr}</div>`, {
-      permanent: false,
-      direction: 'top',
-      offset: [0, -10]
-    });
-    marker.on('click', () => openState(state.name));
-  });
-</script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" defer></script>
+<script src="../../assets/data/us-states.js" defer></script>
+<script src="../../assets/js/gallery/map.js" defer></script>
 </body>
 </html>

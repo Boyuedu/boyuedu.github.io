@@ -1,0 +1,384 @@
+/* Shared reading measure and controls for the four gallery exhibits. */
+.gallery-page {
+  color-scheme: dark;
+  --gallery-ink: #f4ece1;
+  --gallery-muted: #c5bbae;
+  --gallery-accent: #e6bb8a;
+  --gallery-rule: #e6bb8a4d;
+  --gallery-display: "Instrument Serif", Georgia, serif;
+  --gallery-gutter: clamp(1.15rem, 5vw, 4rem);
+  --gallery-width: 76rem;
+}
+
+.gallery-page body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--gallery-ink);
+  font: 1rem/1.65 "DM Sans", Arial, sans-serif;
+  background: var(--gallery-background);
+}
+
+.gallery--landscape {
+  --gallery-ink: #edf3ed;
+  --gallery-muted: #c2d2ca;
+  --gallery-accent: #b9d8c5;
+  --gallery-rule: #b9d8c54d;
+  --gallery-background: radial-gradient(ellipse at 52% 12%, #253f3b, transparent 39rem), #101d1c;
+}
+
+.gallery--art {
+  color-scheme: light;
+  --gallery-ink: #282520;
+  --gallery-muted: #51483e;
+  --gallery-accent: #7c3e2b;
+  --gallery-rule: #7c3e2b4d;
+  --gallery-background: radial-gradient(ellipse at 85% 0%, #e6c8a8, transparent 42rem), #f2eadf;
+}
+
+.gallery--cooking {
+  --gallery-background: radial-gradient(ellipse at 78% 4%, #61382e, transparent 42rem), #281817;
+  --gallery-accent: #f0c59d;
+}
+
+.gallery--music {
+  --gallery-background: radial-gradient(ellipse at 83% 1%, #463342, transparent 38rem), #1d181e;
+  --gallery-ink: #f4eaf0;
+  --gallery-muted: #d2c1cd;
+  --gallery-accent: #edc491;
+  --gallery-rule: #edc4914f;
+}
+
+.exhibit {
+  max-width: var(--gallery-width);
+  margin-inline: auto;
+  padding: clamp(1.15rem, 4vw, 2.5rem) var(--gallery-gutter) clamp(3rem, 9vw, 7rem);
+}
+
+.gallery-return {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-height: 2.75rem;
+  color: var(--gallery-accent);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.gallery-return::before {
+  width: 0.42em;
+  height: 0.42em;
+  border: solid currentColor;
+  border-width: 0 0 1px 1px;
+  transform: rotate(45deg);
+  content: "";
+}
+
+.gallery-return:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.28em;
+}
+
+.exhibit-hero {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-content: center;
+  gap: 1rem;
+  min-height: clamp(10rem, 30vw, 24rem);
+  margin-block: 0.55rem clamp(2rem, 6vw, 4.25rem);
+  padding: clamp(1.7rem, 5vw, 4rem) 0;
+  border-bottom: 1px solid var(--gallery-rule);
+}
+
+.exhibit-hero::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0 calc(-1 * var(--gallery-gutter));
+  content: "";
+  pointer-events: none;
+}
+
+.exhibit-hero h1,
+.region-map h2,
+.photo-heading {
+  margin: 0;
+  font-family: var(--gallery-display);
+  font-weight: 400;
+  line-height: 0.99;
+}
+
+.exhibit-hero h1 {
+  max-width: 14ch;
+  font-size: clamp(4rem, 9vw, 8.25rem);
+  text-wrap: balance;
+}
+
+.exhibit-hero .description {
+  max-width: 45ch;
+  color: var(--gallery-muted);
+  font-size: clamp(1rem, 1.6vw, 1.2rem);
+}
+
+.gallery--landscape .exhibit-hero::before {
+  background:
+    linear-gradient(90deg, #101d1c 5%, #101d1cbd 48%, #101d1c32),
+    linear-gradient(0deg, #101d1c, transparent 32% 77%, #101d1c7d),
+    url("../img/gallery/covers/gallery_landscape.jpg") 70% center / cover;
+}
+
+.gallery--art .exhibit-hero::before {
+  background:
+    linear-gradient(90deg, #f2eadf 20%, #f2eadfed 48%, transparent 85%),
+    linear-gradient(0deg, #f2eadf, transparent 35% 88%, #e6c8a84d),
+    url("../img/gallery/covers/gallery_art.jpg") right 38% / 55% auto no-repeat;
+}
+
+.gallery--cooking .exhibit-hero::before {
+  background:
+    linear-gradient(90deg, #281817 7%, #281817d9 44%, #28181736),
+    linear-gradient(0deg, #281817, transparent 32% 84%, #28181759),
+    url("../img/gallery/covers/gallery_cooking.jpg") right 52% / cover;
+}
+
+.gallery--music .exhibit-hero::before {
+  background:
+    radial-gradient(circle at 78% 51%, #edc491 0 0.21rem, #715166 0.27rem 2.2rem,
+      #ad7759 2.24rem 2.32rem, transparent 2.4rem),
+    repeating-radial-gradient(circle at 78% 51%, #261e25 0 0.26rem, #6b48564d 0.3rem 0.34rem, #251c24 0.38rem 0.48rem);
+  mask-image: radial-gradient(circle at 78% 51%, #000 11.9rem, transparent 12.15rem);
+}
+
+.region-map {
+  margin-bottom: clamp(2.2rem, 6vw, 4.5rem);
+}
+
+.region-map h2,
+.photo-heading {
+  margin-bottom: 1.2rem;
+  font-size: clamp(2.5rem, 5vw, 4rem);
+}
+
+.region-map iframe {
+  box-sizing: border-box;
+  display: block;
+  width: 100%;
+  height: clamp(19rem, 45vw, 33rem);
+  border: 1px solid var(--gallery-rule);
+  border-radius: 0.35rem;
+}
+
+.exhibit-works {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: clamp(0.55rem, 1.6vw, 1.25rem);
+}
+
+.exhibit-item {
+  position: relative;
+  grid-column: span 2;
+  display: block;
+  width: 100%;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: zoom-in;
+}
+
+.exhibit-item img {
+  display: block;
+  width: 100%;
+  object-fit: cover;
+}
+
+.gallery--landscape .exhibit-item:nth-child(5n + 1),
+.gallery--landscape .exhibit-item:nth-child(5n + 2) {
+  grid-column: span 3;
+}
+
+.gallery--landscape .exhibit-item img {
+  aspect-ratio: 4 / 3;
+}
+
+.gallery--landscape .exhibit-item:nth-child(5n + 1) img,
+.gallery--landscape .exhibit-item:nth-child(5n + 2) img {
+  aspect-ratio: 16 / 10;
+}
+
+.gallery--art .exhibit-works {
+  display: block;
+  columns: 3 15rem;
+  column-gap: clamp(1rem, 3vw, 2rem);
+}
+
+.gallery--art .exhibit-item {
+  break-inside: avoid;
+  margin-bottom: clamp(1rem, 3vw, 2rem);
+}
+
+.gallery--art .exhibit-item img {
+  height: auto;
+  box-shadow: 0 10px 22px #3b281e24, 0 0 0 1px #50352920;
+}
+
+.gallery--cooking .exhibit-works {
+  gap: clamp(0.6rem, 2vw, 1.5rem);
+}
+
+.gallery--cooking .exhibit-item:nth-child(5n + 1),
+.gallery--cooking .exhibit-item:nth-child(5n + 2) {
+  grid-column: span 3;
+}
+
+.gallery--cooking .exhibit-item img {
+  aspect-ratio: 1;
+  border-radius: 1.25rem 0 1.25rem 0;
+}
+
+.gallery--cooking .exhibit-item:nth-child(5n + 1) img,
+.gallery--cooking .exhibit-item:nth-child(5n + 2) img {
+  aspect-ratio: 3 / 2;
+}
+
+.gallery--music .exhibit-works {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 clamp(1.7rem, 5vw, 5rem);
+}
+
+.track {
+  grid-column: auto;
+  display: grid;
+  grid-template-columns: clamp(4.25rem, 10vw, 6.5rem) 1fr 1.9rem;
+  align-items: center;
+  gap: clamp(0.65rem, 2vw, 1.3rem);
+  padding-block: 0.9rem;
+  border-bottom: 1px solid var(--gallery-rule);
+  text-align: left;
+  cursor: pointer;
+}
+
+.track img {
+  aspect-ratio: 1;
+  border-radius: 0.12rem;
+}
+
+.track-name {
+  font-size: clamp(0.95rem, 2vw, 1.13rem);
+  overflow-wrap: anywhere;
+}
+
+.track-play {
+  display: grid;
+  place-items: center;
+  width: 1.75rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1px solid currentColor;
+  color: var(--gallery-accent);
+}
+
+.track-play::before {
+  margin-left: 0.12rem;
+  border: 0.27rem solid transparent;
+  border-right: 0;
+  border-left: 0.38rem solid currentColor;
+  content: "";
+}
+
+.track:is(:hover, :focus-visible) .track-name {
+  color: var(--gallery-accent);
+}
+
+.gallery-page :is(a, button):focus-visible {
+  outline: 2px solid var(--gallery-accent);
+  outline-offset: 4px;
+}
+
+.exhibit-viewer {
+  position: fixed;
+  box-sizing: border-box;
+  max-width: min(94vw, 76rem);
+  max-height: 95vh;
+  margin: auto;
+  padding: 2.6rem 0.55rem 0.55rem;
+  border: 0;
+  border-radius: 0.4rem;
+  background: #151313;
+  color: #fff;
+}
+
+.exhibit-viewer::backdrop {
+  background: #0c0d0dec;
+}
+
+.viewer-close {
+  position: absolute;
+  top: 0.25rem;
+  right: 0.35rem;
+  width: 2.1rem;
+  height: 2.1rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #ffffff19;
+  color: inherit;
+  font: 1.45rem/1 Arial, sans-serif;
+  cursor: pointer;
+}
+
+.viewer-image {
+  display: block;
+  max-width: 100%;
+  max-height: 81vh;
+  margin: auto;
+  object-fit: contain;
+}
+
+.viewer-video {
+  display: block;
+  width: min(86vw, 66rem);
+  height: min(72vh, 38rem);
+  border: 0;
+  background: #000;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .exhibit-item img {
+    transition: filter 180ms ease;
+  }
+
+  .exhibit-item:is(:hover, :focus-visible) img {
+    filter: brightness(1.09);
+  }
+}
+
+@media (max-width: 700px) {
+  .exhibit-hero h1 {
+    font-size: clamp(3.2rem, 12vw, 5.25rem);
+  }
+
+  .gallery--art .exhibit-hero::before {
+    background:
+      linear-gradient(90deg, #f2eadff2, #f2eadfe0 47%, #f2eadf80),
+      linear-gradient(to top, #f2eadf, transparent 55%),
+      url("../img/gallery/covers/gallery_art.jpg") right center / cover;
+  }
+
+  .gallery--music .exhibit-hero::before {
+    opacity: 0.62;
+  }
+
+  .gallery--music .exhibit-works {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  :is(.gallery--landscape, .gallery--cooking) .exhibit-item:nth-child(n) {
+    grid-column: span 3;
+  }
+
+  :is(.gallery--landscape, .gallery--cooking) .exhibit-item:nth-child(n) img {
+    aspect-ratio: 4 / 3;
+  }
+}

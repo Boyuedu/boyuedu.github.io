@@ -1,0 +1,27 @@
+/* ===== US Map (Leaflet) ===== */
+html.page-us-map,
+html.page-us-map body {
+  height: 100%;
+  margin: 0;
+  background-color: #0f172a;
+}
+
+.page-us-map #us-map {
+  height: 100%;
+  width: 100%;
+  background: radial-gradient(ellipse at center, #172934, #0c1822 80%);
+}
+
+.page-us-map .leaflet-container {
+  font-family: 'Inter', sans-serif;
+}
+
+.page-us-map .custom-label {
+  font-weight: bold;
+  font-size: 0.85rem;
+  background: white;
+  padding: 2px 6px;
+  border-radius: 6px;
+  color: black;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}

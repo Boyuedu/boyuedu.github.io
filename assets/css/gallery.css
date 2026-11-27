@@ -1,0 +1,155 @@
+/* ===== Dark gallery subpages ===== */
+html.page-gallery-dark body {
+  font-family: 'Orbitron', sans-serif;
+  background: linear-gradient(180deg, #0f172a, #1e293b);
+  color: white;
+  margin: 0;
+  padding: 2em;
+  text-align: center;
+}
+
+.page-gallery-dark h1 {
+  font-size: 2.5em;
+  margin-bottom: 0.5em;
+}
+
+.page-gallery-dark h1.travel-title {
+  margin-bottom: 1em;
+  color: #38bdf8;
+}
+
+.page-gallery-dark .description {
+  font-family: 'Inter', sans-serif;
+  font-size: 1.1em;
+  max-width: 800px;
+  margin: 0 auto 1em auto;
+  color: #cbd5e1;
+  line-height: 1.8;
+}
+
+.page-gallery-dark .instruction {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.95em;
+  color: #94a3b8;
+  margin-bottom: 2.5em;
+}
+
+.page-gallery-dark .grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2em;
+  justify-content: center;
+}
+
+.page-gallery-dark .grid img,
+.page-gallery-dark .grid video {
+  width: 300px;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 12px;
+  border: 2px solid #334155;
+  transition: transform 0.3s ease;
+  cursor: pointer;
+}
+
+.page-gallery-dark .grid img.thumb {
+  background: #0b1220;
+}
+
+.page-gallery-dark .grid img:hover,
+.page-gallery-dark .grid video:hover,
+.page-gallery-dark .grid img.thumb:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 12px #38bdf8;
+}
+
+.page-gallery-dark .grid a {
+  display: inline-block;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 2px solid #334155;
+  transition: transform 0.3s ease;
+}
+
+.page-gallery-dark .grid a:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 12px #38bdf8;
+}
+
+.page-gallery-dark .grid a img {
+  width: 300px;
+  height: 200px;
+  object-fit: cover;
+  display: block;
+  border: none;
+  border-radius: 0;
+}
+
+.page-gallery-dark .section-heading {
+  font-size: 2em;
+  color: #38bdf8;
+}
+
+.page-gallery-dark .map-section {
+  margin-bottom: 3em;
+}
+
+.page-gallery-dark .map-iframe {
+  border-radius: 12px;
+  border: 2px solid #334155;
+}
+
+.page-gallery-dark .back-link {
+  margin-top: 2em;
+  font-family: 'Inter', sans-serif;
+  font-size: 1em;
+  display: inline-block;
+  color: #60a5fa;
+  text-decoration: none;
+}
+
+.page-gallery-dark .back-link:hover {
+  text-decoration: underline;
+}
+
+.page-gallery-dark .modal {
+  display: none;
+  position: fixed;
+  z-index: 999;
+  padding-top: 5%;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.9);
+}
+
+.page-gallery-dark .modal-content,
+.page-gallery-dark .modal-frame {
+  margin: auto;
+  display: block;
+  border-radius: 10px;
+  box-shadow: 0 0 30px #38bdf8;
+  transition: 0.3s;
+}
+
+.page-gallery-dark .modal-content {
+  max-width: 90%;
+  max-height: 85vh;
+  cursor: zoom-out;
+}
+
+.page-gallery-dark .modal-frame {
+  width: min(1000px, 92%);
+  height: min(600px, 80vh);
+  border: none;
+  border-radius: 12px;
+  background: #000;
+}
+
+.page-gallery-dark .close-hint {
+  font-family: 'Inter', sans-serif;
+  color: #94a3b8;
+  margin-top: 14px;
+  font-size: 0.95em;
+}

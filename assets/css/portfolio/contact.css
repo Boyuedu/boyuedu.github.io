@@ -1,0 +1,209 @@
+/* ===== Contact icons and WeChat dialog ===== */
+/* =========================
+   X (Twitter) Icon
+========================== */
+
+.x-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.x-link svg {
+  display: block;
+  width: 54px;
+  height: 54px;
+  padding: 7px;
+  box-sizing: border-box;
+  fill: currentColor;
+  color: #111111;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.x-link:hover svg {
+  transform: scale(1.08);
+  opacity: 0.85;
+}
+
+.x-link:focus-visible {
+  outline: 2px solid #111111;
+  outline-offset: 5px;
+  border-radius: 6px;
+}
+
+
+/* =========================
+   WeChat Button
+========================== */
+
+.wechat-trigger {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 0;
+  margin: 0;
+
+  border: none;
+  background: transparent;
+
+  cursor: pointer;
+}
+
+.wechat-trigger img {
+  display: block;
+
+  width: 54px;
+  height: 54px;
+
+  object-fit: contain;
+
+  transition:
+    transform 0.2s ease,
+    opacity 0.2s ease;
+}
+
+.wechat-trigger:hover img {
+  transform: scale(1.08);
+  opacity: 0.85;
+}
+
+.wechat-trigger:focus-visible {
+  outline: 2px solid #07c160;
+  outline-offset: 5px;
+  border-radius: 6px;
+}
+
+
+/* =========================
+   WeChat Modal
+========================== */
+
+.wechat-modal {
+  width: min(360px, calc(100% - 40px));
+  max-width: 360px;
+
+  padding: 32px 24px 28px;
+
+  border: none;
+  border-radius: 14px;
+
+  background: #ffffff;
+
+  box-shadow:
+    0 15px 50px rgba(0, 0, 0, 0.18);
+
+  text-align: center;
+
+  box-sizing: border-box;
+}
+
+.wechat-modal::backdrop {
+  background: rgba(0, 0, 0, 0.55);
+}
+
+
+/* =========================
+   Close Button
+========================== */
+
+.wechat-close {
+  position: absolute;
+
+  top: 12px;
+  right: 15px;
+
+  padding: 4px 8px;
+
+  border: none;
+  background: transparent;
+
+  color: #777;
+
+  font-size: 28px;
+  font-weight: 300;
+  line-height: 1;
+
+  cursor: pointer;
+
+  transition: color 0.2s ease;
+}
+
+.wechat-close:hover {
+  color: #222;
+}
+
+
+/* =========================
+   Modal Text
+========================== */
+
+.wechat-modal h3 {
+  margin: 0 0 8px;
+
+  color: #222;
+
+  font-size: 23px;
+  font-weight: 600;
+}
+
+.wechat-description {
+  margin: 0 0 22px;
+
+  color: #777;
+
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+
+/* =========================
+   QR Code
+========================== */
+
+.wechat-qr {
+  display: block;
+
+  width: 100%;
+  max-width: 260px;
+  height: auto;
+
+  margin: 0 auto;
+
+  border-radius: 6px;
+}
+
+
+/* =========================
+   Modal Footer
+========================== */
+
+.wechat-footer {
+  margin: 18px 0 0;
+
+  color: #555;
+
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+
+/* =========================
+   Mobile
+========================== */
+
+@media (max-width: 480px) {
+
+  .wechat-modal {
+    padding: 30px 20px 24px;
+  }
+
+  .wechat-qr {
+    max-width: 230px;
+  }
+
+  .wechat-trigger img {
+    width: 50px;
+    height: 50px;
+  }
+}

@@ -1,0 +1,508 @@
+/* ===== Portfolio layout ===== */
+.page-portfolio body {
+  margin: 0;
+  background: #f9f9f9;
+  color: #333;
+  font-family: Arial, sans-serif;
+}
+
+.page-portfolio main > section {
+  display: flow-root;
+  scroll-margin-top: calc(var(--portfolio-nav-height, 8rem) + 0.75rem);
+}
+
+.page-portfolio .page-light {
+  line-height: 1.6;
+}
+
+.portfolio-nav {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  padding: 0.75rem clamp(1rem, 4vw, 2rem);
+  background: #347fda;
+  color: white;
+}
+
+.portfolio-nav .brand {
+  font-size: 1.2rem;
+  font-weight: bold;
+}
+
+.portfolio-nav .nav-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+}
+
+.portfolio-nav a {
+  padding-block: 0.25rem;
+  color: inherit;
+  text-decoration: none;
+}
+
+.portfolio-nav a:hover,
+.portfolio-nav a:focus-visible,
+.portfolio-nav a[aria-current="location"] {
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .page-portfolio {
+    scroll-behavior: smooth;
+  }
+}
+
+.page-light .container {
+  max-width: 1000px;
+  margin: auto;
+  padding: 2em clamp(1rem, 4vw, 2rem);
+}
+
+.page-light h2 {
+  border-bottom: 2px solid #ccc;
+  padding-bottom: 0.2em;
+  margin-top: 1em;
+}
+
+/* ===== About page ===== */
+.page-about * {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.page-about {
+  background: linear-gradient(rgba(0, 0, 0, 0.65), rgba(0, 0, 0, 0.65)),
+    url('../../img/backgrounds/about_background.jpg') no-repeat center / cover;
+  color: #fff;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.7);
+}
+
+.page-about .container {
+  max-width: 1000px;
+  margin: auto;
+  padding: 3em 2em;
+}
+
+.page-about h2 {
+  border-bottom: 2px solid #ccc;
+  padding-bottom: 0.2em;
+  margin-bottom: 1em;
+  color: #fff;
+}
+
+.page-about .intro {
+  font-size: 1.1em;
+  margin-bottom: 2em;
+  line-height: 1.8;
+}
+
+.page-about .photo-grid {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1.5em;
+  flex-wrap: nowrap;
+  margin-top: 2em;
+  margin-bottom: 2em;
+}
+
+.page-about .photo-grid img {
+  width: 240px;
+  height: 150px;
+  object-fit: cover;
+  border-radius: 10px;
+  border: 2px solid #ccc;
+}
+
+.page-about .paragraphs p {
+  line-height: 1.8;
+  margin-bottom: 1.5em;
+  font-size: 1.05em;
+}
+
+@media (max-width: 750px) {
+  .page-about .photo-grid {
+    flex-wrap: wrap;
+  }
+}
+
+/* ===== Education page ===== */
+.page-education .container {
+  max-width: 900px;
+}
+
+.page-education h2 {
+  margin-top: 2em;
+}
+
+.page-education .course-link {
+  display: inline-block;
+  margin-top: 0.5em;
+  padding: 6px 12px;
+  background-color: #007acc;
+  color: white;
+  text-decoration: none;
+  border-radius: 5px;
+}
+
+.page-education .course-link:hover {
+  background-color: #005c99;
+}
+
+.page-education .research-section {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+}
+
+.page-education .research-section ul {
+  margin-top: 0;
+}
+
+.page-education .research-img {
+  max-width: 270px;
+  height: auto;
+}
+
+.page-education .award-img {
+  width: 50%;
+  max-width: 500px;
+  border-radius: 10px;
+  margin-top: 10px;
+}
+
+/* ===== Experience page ===== */
+.page-experience h2 {
+  font-size: 1.5em;
+  margin-bottom: 1em;
+}
+
+.page-experience ul {
+  padding-left: 0;
+  list-style: none;
+}
+
+.page-experience li {
+  margin-bottom: 2em;
+}
+
+.page-experience .experience-entry {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+}
+
+.page-experience .experience-entry img {
+  width: 250px;
+  max-width: 100%;
+  height: auto;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+  flex-shrink: 0;
+  cursor: zoom-in;
+  transition: transform 0.3s ease;
+}
+
+@media (max-width: 600px) {
+  .page-experience .experience-entry {
+    flex-direction: column;
+  }
+}
+
+.page-experience .zoomed {
+  transform: scale(2);
+  z-index: 100;
+  position: relative;
+}
+
+.page-experience .experience-text strong {
+  display: block;
+  font-weight: bold;
+  font-size: 1em;
+  margin-bottom: 0.3em;
+  color: #000;
+}
+
+.page-experience .experience-text span {
+  font-weight: normal;
+  color: #555;
+}
+
+/* ===== Projects page ===== */
+.page-projects h2 {
+  font-size: 2em;
+  margin-bottom: 1em;
+  border-bottom: 2px solid #ccc;
+  padding-bottom: 0.3em;
+}
+
+.page-projects .project-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2em;
+}
+
+.page-projects .project-card {
+  background-color: white;
+  padding: 1.5em;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  transition: transform 0.2s ease;
+}
+
+.page-projects .project-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+}
+
+.page-projects .project-title {
+  color: #007acc;
+  font-weight: bold;
+  margin-bottom: 0.5em;
+  font-size: 1.2em;
+}
+
+.page-projects .project-desc {
+  font-size: 0.95em;
+  color: #555;
+}
+
+.page-projects .project-tag {
+  font-style: italic;
+  font-size: 0.9em;
+  color: #888;
+  margin-top: 0.5em;
+}
+
+.page-projects .project-links {
+  margin-top: 1em;
+}
+
+.page-projects .project-links a {
+  display: inline-block;
+  margin-right: 10px;
+  padding: 6px 12px;
+  background-color: #007acc;
+  color: white;
+  text-decoration: none;
+  border-radius: 5px;
+  font-size: 0.9em;
+}
+
+.page-projects .project-img {
+  width: 100%;
+  max-width: 100%;
+  height: 180px;
+  object-fit: contain;
+  border-radius: 8px;
+  margin: 0.6em 0 0.9em;
+  border: 1px solid #eee;
+  background-color: #fafafa;
+  display: block;
+}
+
+.page-projects .project-links a:hover {
+  background-color: #005c99;
+}
+
+/* ===== Gallery hub ===== */
+.page-gallery-hub {
+  font-family: 'Orbitron', sans-serif;
+  background: linear-gradient(180deg, #0f172a, #1e293b);
+  color: white;
+  margin: 0;
+  padding: 2em;
+  text-align: center;
+}
+
+.page-gallery-hub h1 {
+  font-size: 3em;
+  margin-bottom: 1.5em;
+}
+
+.page-gallery-hub footer {
+  margin-top: 5em;
+  font-size: 0.9em;
+  color: #94a3b8;
+}
+
+.resume-section {
+  margin-top: 28px;
+  margin-bottom: 55px;
+  margin-left: 38px;
+}
+
+.resume-section h3 {
+  font-size: 1.25rem;
+  margin-bottom: 12px;
+  color: #2774AE;
+  border-left: 4px solid #2774AE;
+  padding-left: 10px;
+}
+
+.resume-links {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.resume-item {
+  font-size: 1rem;
+}
+
+.resume-item strong {
+  display: inline-block;
+  min-width: 150px;
+}
+
+.resume-item a {
+  color: #1f5f8b;
+  text-decoration: none;
+}
+
+.resume-item a:hover {
+  text-decoration: underline;
+}
+
+.link-separator {
+  margin: 0 8px;
+  color: #888;
+}
+
+.resume-update {
+  margin-top: 10px;
+  font-size: 0.82rem;
+  color: #777;
+  font-style: italic;
+}
+
+.ucla-name {
+  color: #2774AE;
+}
+
+.uw-name {
+  color: #C5050C;
+}
+
+/* =========================
+   Selected Works
+   ========================= */
+
+.project-list {
+  margin-top: 42px;
+}
+
+.project-item {
+  padding: 0 0 42px 0;
+  margin-bottom: 42px;
+  border-bottom: 1px solid #d9d9d9;
+}
+
+.project-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  color: #777;
+}
+
+.project-type {
+  font-weight: 600;
+}
+
+.project-year {
+  letter-spacing: 0;
+}
+
+.project-item h3 {
+  margin: 0 0 9px 0;
+  font-size: 1.65rem;
+  font-weight: 600;
+  color: #222;
+}
+
+.project-tags {
+  margin: 0 0 18px 0;
+  font-size: 0.95rem;
+  color: #777;
+}
+
+.project-description {
+  max-width: 760px;
+  margin: 0 0 16px 0;
+
+  font-size: 1rem;
+  line-height: 1.65;
+  color: #444;
+}
+
+.project-highlight {
+  margin: 0 0 20px 0;
+
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #333;
+}
+
+.project-links {
+  display: flex;
+  gap: 24px;
+}
+
+.project-links a {
+  color: #1f5fa8;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.project-links a:hover {
+  text-decoration: underline;
+}
+
+/* =========================
+   Project Architecture
+========================= */
+
+.project-architecture {
+  margin: 28px 0 24px;
+}
+
+.project-architecture img {
+  display: block;
+  width: 80%;
+  max-width: 850px;
+  height: auto;
+  margin: 0 auto;
+
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 12px;
+
+  background: #ffffff;
+}
+
+.project-architecture figcaption {
+  margin-top: 10px;
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #888;
+  text-align: center;
+}
+
+@media (max-width: 768px) {
+  .project-architecture img {
+    width: 100%;
+  }
+}

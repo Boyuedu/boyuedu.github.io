@@ -1,0 +1,81 @@
+/* Motion for the portfolio and its dialog */
+@media (prefers-reduced-motion: no-preference) {
+  .section-heading-revealed {
+    animation: section-heading-in 360ms ease-out;
+  }
+
+  .section-heading-revealed .works-score-staff {
+    animation: score-staff-in 760ms linear both;
+  }
+
+  .section-heading-revealed .works-score-note::before {
+    animation: score-note-head-in 140ms ease-out var(--note-delay) both;
+  }
+
+  .section-heading-revealed .works-score-note::after {
+    animation: score-note-stem-in var(--stem-duration, 160ms) ease-out
+      calc(var(--note-delay) + 75ms) both;
+  }
+
+  .portfolio-nav a {
+    transition: background-color 180ms ease, color 180ms ease;
+  }
+
+  .contact-icons .icon-link span {
+    transition: text-decoration-color 180ms ease;
+  }
+
+  .contact-icons .icon-link::before {
+    transition: border-color 180ms ease, background-color 180ms ease;
+  }
+
+  .portfolio-nav a[href^="#"]::after {
+    transition: transform 240ms var(--motion-ease);
+  }
+
+  .wechat-modal[open] {
+    animation: wechat-dialog-in 220ms var(--motion-ease) both;
+  }
+}
+
+@keyframes section-heading-in {
+  from { opacity: 0.72; }
+  to { opacity: 1; }
+}
+
+@keyframes score-staff-in {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0); }
+}
+
+@keyframes score-note-head-in {
+  from { transform: rotate(-15deg) scaleX(0); }
+  to { transform: rotate(-15deg) scaleX(1); }
+}
+
+@keyframes score-note-stem-in {
+  from { transform: scaleY(0); }
+  to { transform: scaleY(1); }
+}
+
+@keyframes wechat-dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-portfolio :is(.experience-entry img, .contact-icons img, .contact-icons svg) {
+    transition: none;
+  }
+
+  .contact-icons .icon-link:hover :is(img, svg) {
+    transform: none;
+  }
+}

@@ -6,27 +6,38 @@
   <meta name="description" content="Boyue Du — Electrical engineer and UCLA graduate student. Portfolio covering education, projects, research, and gallery." />
   <title>Boyue Du | Personal Website</title>
   <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/main.css">
+  <link rel="stylesheet" href="assets/css/home.css">
+  <script src="assets/js/home.js" defer></script>
 </head>
 <body>
   <h1>Boyue Du</h1>
   <p class="tagline">
-    This circuit board powers my story — tap a labeled component to discover more!
+    Select a labeled component on the circuit board to explore the site.
   </p>
 
-  <img class="hero-pcb" src="assets/img/backgrounds/pcb_navigation.png" usemap="#pcblinks" alt="PCB schematic navigation map for site sections" />
+  <div class="pcb-recess">
+    <img class="hero-pcb" src="assets/img/backgrounds/pcb_navigation.png" usemap="#pcblinks" alt="PCB schematic navigation map for site sections" />
+  </div>
 
   <map name="pcblinks">
-    <area shape="rect" coords="322,110,448,163" href="index.html" alt="Home" onclick="return showHomeMessage()" />
-    <area shape="rect" coords="566,109,687,161" href="about.html" alt="About" />
-    <area shape="rect" coords="86,254,257,307" href="education.html" alt="Education" />
-    <area shape="rect" coords="690,256,849,305" href="experience.html" alt="Experience" />
-    <area shape="rect" coords="168,406,312,458" href="projects.html" alt="Projects" />
-    <area shape="rect" coords="519,405,635,456" href="gallery.html" alt="Gallery" />
-    <area shape="rect" coords="746,406,880,455" href="contact.html" alt="Contact" />
+    <area shape="rect" coords="322,110,448,163" href="index.html" alt="Home" data-home-link />
+    <area shape="rect" coords="566,109,687,161" href="portfolio.html#about" alt="About" />
+    <area shape="rect" coords="86,254,257,307" href="portfolio.html#education" alt="Education" />
+    <area shape="rect" coords="690,256,849,305" href="portfolio.html#experience" alt="Experience" />
+    <area shape="rect" coords="168,406,312,458" href="portfolio.html#projects" alt="Projects" />
+    <area shape="rect" coords="519,405,635,456" href="portfolio.html#gallery" alt="Gallery" />
+    <area shape="rect" coords="746,406,880,455" href="portfolio.html#contact" alt="Contact" />
   </map>
   <div id="hoverHighlight" class="highlight"></div>
 
-  <script src="assets/js/main.js"></script>
+  <nav class="pcb-mobile-links" aria-label="Portfolio sections">
+    <a href="portfolio.html#about">About</a>
+    <a href="portfolio.html#education">Education</a>
+    <a href="portfolio.html#experience">Experience</a>
+    <a href="portfolio.html#projects">Research &amp; Projects</a>
+    <a href="portfolio.html#gallery">Gallery</a>
+    <a href="portfolio.html#contact">Contact</a>
+  </nav>
+
 </body>
 </html>

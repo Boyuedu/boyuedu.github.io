@@ -1,0 +1,51 @@
+/* ===== Coursework pages ===== */
+html.page-coursework body {
+  font-family: 'Inter', sans-serif;
+  background: linear-gradient(180deg, #0f172a, #1e293b);
+  color: white;
+  text-align: center;
+  margin: 0;
+  padding: 2em;
+}
+
+.page-coursework h1 {
+  font-size: 2.5em;
+  margin-bottom: 0.5em;
+}
+
+.page-coursework h2 {
+  margin-top: 2em;
+  color: #facc15;
+  font-weight: 600;
+}
+
+.page-coursework .semester {
+  background-color: rgba(255, 255, 255, 0.05);
+  color: white;
+  width: 80%;
+  margin: 1em auto;
+  border-radius: 10px;
+  padding: 1em;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.page-coursework .course {
+  padding: 0.3em 0;
+  border-bottom: 1px solid #334155;
+}
+
+.page-coursework .course:last-child {
+  border-bottom: none;
+}
+
+.page-coursework b {
+  color: #38bdf8;
+}
+
+.page-coursework .highlight-yellow {
+  color: #facc15;
+}
+
+.page-coursework .highlight-blue {
+  color: #3b82f6;
+}
