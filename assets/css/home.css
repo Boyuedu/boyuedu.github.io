@@ -65,9 +65,16 @@ html.page-home body {
 }
 
 .page-home h1 {
+  font-size: clamp(1.5rem, 7vw, 2rem);
   font-weight: 700;
   letter-spacing: 1px;
   margin: 0 0 0.45em;
+}
+
+.page-home h1 span {
+  display: inline-block;
+  font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  letter-spacing: 0.06em;
 }
 
 .page-home area {
