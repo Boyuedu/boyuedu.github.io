@@ -1,35 +1,46 @@
 ﻿<!DOCTYPE html>
-<html lang="en" class="page-coursework">
+<html lang="en" class="page-coursework coursework--ucla">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="Graduate coursework at UCLA." />
   <title>Graduate Coursework | Boyue Du</title>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../../assets/css/coursework.css">
 </head>
 <body>
-<h1>
-    <span style="color:#facc15;">Courses Taken</span> at
-    <span style="color:#3b82f6;">UCLA</span>
-  </h1>
+  <header class="coursework-hero">
+    <div class="coursework-hero-inner">
+      <a class="coursework-return" href="../../portfolio.html#education">Back to Education</a>
+      <h1>Courses Taken at <span>UCLA</span></h1>
+    </div>
+  </header>
 
-  <h2>AI and Machine Learning</h2>
-  <div class="semester">
-    <div class="course"><b>ECE C247B</b> — Neural Networks and Deep Learning II</div>
-    <div class="course"><b>ECE C247A</b> — Neural Networks and Deep Learning I</div>
-  </div>
+  <main class="coursework-list" aria-label="Courses">
 
-  <h2>Autonomous Driving</h2>
-  <div class="semester">
-    <div class="course"><b>CEE 298</b> — Autonomous Driving for New Mobility</div>
-    <div class="course"><b>ECE 232D</b> — Communications Networking and Traffic Management for Autonomous Mobile Systems</div>
-  </div>
+    <section class="coursework-group">
+      <h2>AI and Machine Learning</h2>
+      <ul class="semester">
+        <li class="course"><b>ECE C247B</b> — Neural Networks and Deep Learning II</li>
+        <li class="course"><b>ECE C247A</b> — Neural Networks and Deep Learning I</li>
+      </ul>
+    </section>
 
-  <h2>Power and Energy Storage Systems</h2>
-  <div class="semester">
-    <div class="course"><b>MAE M270A</b> — Linear Dynamic Systems</div>
-    <div class="course"><b>ECE 297</b> — Seminar Series in Electrical Engineering</div>
-  </div>
+    <section class="coursework-group">
+      <h2>Autonomous Driving</h2>
+      <ul class="semester">
+        <li class="course"><b>CEE 298</b> — Autonomous Driving for New Mobility</li>
+        <li class="course"><b>ECE 232D</b> — Communications Networking and Traffic Management for Autonomous Mobile Systems</li>
+      </ul>
+    </section>
+
+    <section class="coursework-group">
+      <h2>Power and Energy Storage Systems</h2>
+      <ul class="semester">
+        <li class="course"><b>MAE M270A</b> — Linear Dynamic Systems</li>
+        <li class="course"><b>ECE 297</b> — Seminar Series in Electrical Engineering</li>
+      </ul>
+    </section>
+  </main>
 </body>
 </html>

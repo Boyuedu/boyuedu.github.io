@@ -1,51 +1,168 @@
-/* ===== Coursework pages ===== */
-html.page-coursework body {
-  font-family: 'Inter', sans-serif;
-  background: linear-gradient(180deg, #0f172a, #1e293b);
-  color: white;
-  text-align: center;
+.page-coursework {
+  --course-gutter: clamp(1.2rem, 5vw, 4rem);
+  --course-width: 71rem;
+  --course-display: "Instrument Serif", Georgia, serif;
+}
+
+.coursework--uw {
+  --campus-image: url("../img/backgrounds/coursework-uw-madison.jpg");
+  --campus-position: 55% 60%;
+  --campus-mobile-position: 63% 58%;
+  --campus-scrim: linear-gradient(90deg, #231926dd, #23192684 39%, transparent 76%);
+  --campus-floor: #211925;
+  --course-paper: #f5edf0;
+  --course-ink: #302532;
+  --course-accent: #782f50;
+  --course-hero-accent: #ffcedf;
+  --course-line: #dbc6d0;
+}
+
+.coursework--ucla {
+  --campus-image: url("../img/backgrounds/coursework-ucla.jpg");
+  --campus-position: center 30%;
+  --campus-mobile-position: 42% 49%;
+  --campus-scrim: linear-gradient(270deg, #102236ed, #10223685 43%, transparent 76%);
+  --campus-floor: #112031;
+  --course-paper: #edf2f7;
+  --course-ink: #212e3c;
+  --course-accent: #28557b;
+  --course-hero-accent: #ffe0a6;
+  --course-line: #cad6e2;
+}
+
+.page-coursework body {
   margin: 0;
-  padding: 2em;
+  background: var(--course-paper);
+  color: var(--course-ink);
+  font: 1rem/1.65 "DM Sans", Arial, sans-serif;
 }
 
-.page-coursework h1 {
-  font-size: 2.5em;
-  margin-bottom: 0.5em;
+.coursework-hero {
+  color: #fffaf6;
+  background:
+    var(--campus-scrim),
+    linear-gradient(to bottom, #17182255, transparent 26% 65%, var(--campus-floor)),
+    var(--campus-image) var(--campus-position) / cover no-repeat var(--campus-floor);
 }
 
-.page-coursework h2 {
-  margin-top: 2em;
-  color: #facc15;
+.coursework-hero-inner {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+  max-width: calc(var(--course-width) + 2 * var(--course-gutter));
+  min-height: clamp(21rem, 48vw, 34rem);
+  margin-inline: auto;
+  padding: clamp(1.35rem, 4vw, 2.5rem) var(--course-gutter) clamp(3rem, 7vw, 6rem);
+}
+
+.coursework-return {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding-inline: 0.85rem;
+  border: 1px solid #ffffff70;
+  border-radius: 0.35rem;
+  background: #12141bc7;
+  color: #fffaf6;
   font-weight: 600;
+  text-decoration: none;
 }
 
-.page-coursework .semester {
-  background-color: rgba(255, 255, 255, 0.05);
-  color: white;
-  width: 80%;
-  margin: 1em auto;
-  border-radius: 10px;
-  padding: 1em;
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+.coursework-return:is(:hover, :focus-visible) {
+  background: #12141bf0;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
 }
 
-.page-coursework .course {
-  padding: 0.3em 0;
-  border-bottom: 1px solid #334155;
+.coursework-return:focus-visible {
+  outline: 2px solid var(--course-hero-accent);
+  outline-offset: 4px;
 }
 
-.page-coursework .course:last-child {
-  border-bottom: none;
+.coursework-hero h1 {
+  max-width: 13ch;
+  margin: 1rem 0 0;
+  font: 400 clamp(3.15rem, 8vw, 7.75rem)/0.91 var(--course-display);
+  text-shadow: 0 2px 6px #100d14a6;
 }
 
-.page-coursework b {
-  color: #38bdf8;
+.coursework-hero h1 span {
+  display: block;
+  color: var(--course-hero-accent);
 }
 
-.page-coursework .highlight-yellow {
-  color: #facc15;
+.coursework--ucla .coursework-hero h1 {
+  align-self: flex-end;
+  text-align: right;
 }
 
-.page-coursework .highlight-blue {
-  color: #3b82f6;
+.coursework-list {
+  max-width: var(--course-width);
+  padding: clamp(1.5rem, 5vw, 4.5rem) var(--course-gutter) clamp(3rem, 8vw, 6rem);
+  margin-inline: auto;
+}
+
+.coursework-group {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2.2fr);
+  align-items: start;
+  gap: 0.75rem clamp(1.2rem, 5vw, 4rem);
+  padding-block: clamp(1rem, 3vw, 1.9rem);
+  border-top: 1px solid var(--course-line);
+}
+
+.coursework-group:last-child {
+  border-bottom: 1px solid var(--course-line);
+}
+
+.coursework-group h2 {
+  margin: 0;
+  color: var(--course-ink);
+  font: 400 clamp(1.75rem, 3.4vw, 2.8rem)/1.05 var(--course-display);
+}
+
+.coursework-group .semester {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.coursework-group .course {
+  padding: 0.5rem 0;
+}
+
+.coursework-group .course:first-child {
+  padding-top: 0;
+}
+
+.coursework-group .course:last-child {
+  padding-bottom: 0;
+}
+
+.coursework-group .course + .course {
+  border-top: 1px solid var(--course-line);
+}
+
+.coursework-group b {
+  color: var(--course-accent);
+  font-weight: 700;
+}
+
+@media (max-width: 640px) {
+  .coursework-hero {
+    background:
+      linear-gradient(to bottom, #17182265, transparent 34%, #1718228c 62%, var(--campus-floor)),
+      var(--campus-image) var(--campus-mobile-position) / cover no-repeat var(--campus-floor);
+  }
+
+  .coursework--ucla .coursework-hero h1 {
+    align-self: flex-start;
+    text-align: left;
+  }
+
+  .coursework-group {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
