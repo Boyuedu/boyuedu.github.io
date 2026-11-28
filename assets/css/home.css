@@ -91,30 +91,3 @@ html.page-home body {
   margin: 0 0 1.25rem;
   color: #fff3e2;
 }
-
-.pcb-mobile-links {
-  display: none;
-}
-
-@media (max-width: 650px) {
-  .pcb-mobile-links {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 0.4rem 0.65rem;
-    margin-top: 1.15rem;
-    font: 1rem/1.4 Arial, sans-serif;
-  }
-
-  .pcb-mobile-links a {
-    display: inline-flex;
-    align-items: center;
-    min-height: 2.75rem;
-    padding: 0 0.75rem;
-    border: 1px solid #f0be8670;
-    border-radius: 0.4rem;
-    background: #211610eb;
-    color: #fff3e2;
-    text-underline-offset: 0.2em;
-  }
-}
