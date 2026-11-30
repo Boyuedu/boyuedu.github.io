@@ -340,18 +340,6 @@
   margin-left: 38px;
 }
 
-.resume-heading {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  column-gap: 1rem;
-}
-
-.site-views {
-  font-size: 0.85rem;
-  font-variant-numeric: tabular-nums;
-}
-
 .resume-section h3 {
   font-size: 1.25rem;
   margin-bottom: 12px;

@@ -608,6 +608,16 @@
   text-shadow: 0 1px 2px #1b100b, 0 2px 7px #1b100b;
 }
 
+.page-gallery-hub footer .site-views {
+  margin: 0.4em 0 0;
+  font-size: 0.9em;
+  font-variant-numeric: tabular-nums;
+}
+
+.site-views #site-view-count {
+  margin-inline-start: 0.35em;
+}
+
 .back-to-top {
   position: fixed;
   z-index: 9;
