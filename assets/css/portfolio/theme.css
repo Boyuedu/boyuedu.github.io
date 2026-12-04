@@ -416,8 +416,24 @@
   flex-wrap: wrap;
 }
 
-.page-education .research-img {
+.page-education .research-frame {
+  box-sizing: border-box;
   width: min(100%, 26rem);
+  margin: 0;
+  padding: clamp(0.55rem, 1.4vw, 0.95rem);
+  border: 2px solid;
+  border-color: #ad8058 #593720 #402617 #855735;
+  border-radius: 2px;
+  background:
+    linear-gradient(145deg, #653d2038, #2f1b11a3),
+    url("../../img/backgrounds/redwood-afternoon.jpg") 48% 58% / cover #68452d;
+  box-shadow: inset 0 0 0 1px #edba814d, 0 4px 9px #3a231d38;
+}
+
+.page-education .research-frame .research-img {
+  box-sizing: border-box;
+  border: 1px solid #41291b;
+  outline: 1px solid #d6af7c99;
 }
 
 .page-experience .container > ul {
